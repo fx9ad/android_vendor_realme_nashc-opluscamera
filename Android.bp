@@ -285,7 +285,7 @@ cc_prebuilt_library_shared {
                 "libGLESv3",
                 "libEGL",
                 "libnativewindow",
-                "libmpbase",
+                "libmpbase_system_ext_nashc",
                 "libm",
                 "libdl",
                 "libc",
@@ -1162,3 +1162,83 @@ cc_prebuilt_library_shared {
     check_elf_files: false,
     device_specific: true,
 }
+
+// Front Night (ArcSoft portrait super night), from stock RMX3085 odm/lib64.
+// Without these OplusCamera's front Night capture fails.
+cc_prebuilt_library_shared {
+    name: "libarcsoft_portrait_super_night_raw",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/lib64/libarcsoft_portrait_super_night_raw.so",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    device_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libarcsoft_psn_mtk_apu",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/lib64/libarcsoft_psn_mtk_apu.so",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    device_specific: true,
+}
+
+// OplusCamera only opens captured photos in com.coloros.gallery3d (it silently
+// does nothing if that package is missing). This stub takes the package name
+// and forwards the photo to Google Photos / any image viewer.
+android_app {
+    name: "GalleryShim",
+    srcs: ["GalleryShim/src/**/*.java"],
+    manifest: "GalleryShim/AndroidManifest.xml",
+    sdk_version: "current",
+    min_sdk_version: "30",
+    target_sdk_version: "33",
+    system_ext_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libapspng",
+    owner: "realme",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/lib64/libapspng.so",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    device_specific: true,
+}
+
+
+
+
+

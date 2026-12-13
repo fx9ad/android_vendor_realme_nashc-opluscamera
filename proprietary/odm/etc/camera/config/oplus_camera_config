@@ -507,7 +507,7 @@
   "VendorTag": "com.oplus.feature.super.text.support",
   "Type": "Byte",
   "Count": "1",
-  "Value": "1"
+  "Value": "0"
 },
 
 
@@ -515,7 +515,7 @@
   "VendorTag": "com.oplus.feature.super.text.cpu.process",
   "Type": "Byte",
   "Count": "1",
-  "Value": "1"
+  "Value": "0"
 },
 
 {
@@ -612,8 +612,8 @@
 {
   "VendorTag": "com.oplus.feature.none.sat.rear.mode",
   "Type": "String",
-  "Count": "5",
-  "Value": "common,commonVideo,night,superText,tiltShift"
+  "Count": "4",
+  "Value": "common,commonVideo,night,tiltShift"
 },
 
 {

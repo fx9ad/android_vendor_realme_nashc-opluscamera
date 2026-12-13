@@ -7,7 +7,17 @@ NASHC_OPLUS_CAMERA_PATH := vendor/realme/nashc-opluscamera
 
 # OplusCamera properties
 PRODUCT_SYSTEM_PROPERTIES += \
-    oplus.camera.packname=com.oplus.camera
+    oplus.camera.packname=com.oplus.camera \
+    ro.oplus.system.camera.name=com.oplus.camera
+
+# Front Night (ArcSoft portrait super night)
+PRODUCT_PACKAGES += \
+    libarcsoft_portrait_super_night_raw \
+    libarcsoft_psn_mtk_apu
+
+# Open photos from the camera thumbnail in Google Photos
+PRODUCT_PACKAGES += \
+    GalleryShim
 
 PRODUCT_PACKAGES += \
     libAPSClient-cmd-jni \
@@ -241,3 +251,25 @@ PRODUCT_COPY_FILES += \
     $(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/pfb_bin/ThirdPartyPreSkintuneMRTBinary.bin:$(TARGET_COPY_OUT_ODM)/etc/camera/pfb_bin/ThirdPartyPreSkintuneMRTBinary.bin \
     $(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/pfb_bin/ThirdPartyPreVertFilterBinary.bin:$(TARGET_COPY_OUT_ODM)/etc/camera/pfb_bin/ThirdPartyPreVertFilterBinary.bin \
     $(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/pfb_bin/ThirdPartyPreVertSurBinary.bin:$(TARGET_COPY_OUT_ODM)/etc/camera/pfb_bin/ThirdPartyPreVertSurBinary.bin
+
+# F.15 stock odm camera models & FaceBeauty libs
+PRODUCT_PACKAGES += \
+    libapspng
+
+
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,$(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/anc,$(TARGET_COPY_OUT_ODM)/etc/camera/anc) \
+    $(call find-copy-subdir-files,*,$(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/asd,$(TARGET_COPY_OUT_ODM)/etc/camera/asd) \
+    $(call find-copy-subdir-files,*,$(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/ashdr,$(TARGET_COPY_OUT_ODM)/etc/camera/ashdr) \
+    $(call find-copy-subdir-files,*,$(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/cfr_bin,$(TARGET_COPY_OUT_ODM)/etc/camera/cfr_bin) \
+    $(call find-copy-subdir-files,*,$(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/fb_model,$(TARGET_COPY_OUT_ODM)/etc/camera/fb_model) \
+    $(call find-copy-subdir-files,*,$(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/gesture,$(TARGET_COPY_OUT_ODM)/etc/camera/gesture) \
+    $(call find-copy-subdir-files,*,$(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/motionblur,$(TARGET_COPY_OUT_ODM)/etc/camera/motionblur) \
+    $(call find-copy-subdir-files,*,$(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/singleblur,$(TARGET_COPY_OUT_ODM)/etc/camera/singleblur) \
+    $(call find-copy-subdir-files,*,$(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/sticker,$(TARGET_COPY_OUT_ODM)/etc/camera/sticker) \
+    $(call find-copy-subdir-files,*,$(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/tonemap,$(TARGET_COPY_OUT_ODM)/etc/camera/tonemap) \
+    $(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/dualcal_golden.bin:$(TARGET_COPY_OUT_ODM)/etc/camera/dualcal_golden.bin \
+    $(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/gasryuv_1.2_wp.model:$(TARGET_COPY_OUT_ODM)/etc/camera/gasryuv_1.2_wp.model \
+    $(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/license_release_fdc.lic:$(TARGET_COPY_OUT_ODM)/etc/camera/license_release_fdc.lic \
+    $(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/model_fdc.data:$(TARGET_COPY_OUT_ODM)/etc/camera/model_fdc.data \
+    $(NASHC_OPLUS_CAMERA_PATH)/proprietary/odm/etc/camera/settings_fdc.txt:$(TARGET_COPY_OUT_ODM)/etc/camera/settings_fdc.txt
