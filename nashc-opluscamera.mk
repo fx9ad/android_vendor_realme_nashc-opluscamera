@@ -7,7 +7,6 @@ NASHC_OPLUS_CAMERA_PATH := vendor/realme/nashc-opluscamera
 
 # OplusCamera properties
 PRODUCT_SYSTEM_PROPERTIES += \
-    oplus.camera.packname=com.oplus.camera \
     ro.oplus.system.camera.name=com.oplus.camera
 
 # Front Night (ArcSoft portrait super night)
